@@ -1,2 +1,9 @@
+# These are the Python libraries we need to run our project.
+
+# NumPy: to work with vectors and do mathematical operations.
+numpy
+
+# mpi4py: to communicate between the different processes using MPI.
+mpi4py
 numpy
 mpi4py
