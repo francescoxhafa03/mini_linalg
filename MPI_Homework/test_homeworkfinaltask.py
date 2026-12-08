@@ -1,10 +1,13 @@
 from mpi4py import MPI
 
 # We take the functions we already wrote in homeworkfinaltask.py
+# This way we don't have to write the Gram-Schmidt process again.
 from homeworkfinaltask import make_my_pieces, gram_schmidt, global_norm, global_dot
 
 
 # This is our test. It checks if our Gram-Schmidt code gives the right result.
+# In our main code we printed the results, but here we want the program
+# to check by itself if these results are correct or not.
 # The name must start with "test_" so that pytest can find it.
 def test_gram_schmidt():
 
