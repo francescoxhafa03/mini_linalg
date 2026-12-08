@@ -1,4 +1,3 @@
-from copy import error
 from mpi4py import MPI
 import numpy as np
 
@@ -30,10 +29,10 @@ def serial_gram_schmidt(v1,v2,v3):
     q3 = v3 / np.linalg.norm(v3)
     
     return q1, q2, q3
-#After doing this, we have orthogonalized vectors v1, v2, and v3.
+#After doing this, we have orthogonalized vectors q1, q2, and q3.
 
 
-# The goal of the task is to compute three new distributed vectors 
+# The goal of the task is to compute three new distribued vectors 
 # q1 , q2 , q3 (with the exact same local sizes on each rank) 
 # that form an orthonormal basis spanning the same space
 
@@ -65,9 +64,9 @@ def make_my_pieces(comm):
     # Global positions of my elements, e.g. rank 1 might hold positions 3,4,5,6,7
     x = np.arange(offset, offset + n_local, dtype=np.float64)
 
-    # We define three vectors that are not perpendicular to each other
+    # We define three vectors that are not perpendicular and not parallel to each other
     # all of them have a constant part (1, 2, 1), so they all "point"
-    # partly in the same direction, they also have different waves (forma grafica distinta).
+    # and they have different waves (different graph shapes), so none is a multiple of another.
     v1 = np.ones(n_local)
     v2 = 2.0 + np.sin(0.1 * x)
     v3 = 0.3 * v1 - 0.6 * v2 + np.cos(0.2 * x)
@@ -116,9 +115,9 @@ def gram_schmidt(comm, v1, v2, v3):
 
 #STEP 4. Verifying that our basis is orthonormal 
 #here we have to prove if our distributed vectors (the q ones) are really orthonormal?
-#we do the check by verifying that every lenght is 1 and that every cross product is 0.0
+#we do the check by verifying that every lenght is 1 and that every dot product is 0.0
 
-#first of all we define a function called check_basis (like the one in the slides)
+#first of all we define a function called check (like check_basis in the slides)
 def check(comm, q1, q2, q3):
     n1, n2, n3 = global_norm(comm, q1), global_norm(comm, q2), global_norm(comm, q3)
     d12 = global_dot(comm, q1, q2)
@@ -129,12 +128,11 @@ def check(comm, q1, q2, q3):
         print(f"Dots    (should be 0): {d12:.1e} {d13:.1e} {d23:.1e}")
 
 
-
+#We decided to skip the bonus step 
+# In this step we would have had to collect uneven vectors onto rank 0 that means that we would have to gather the pieces of the vectors from all ranks and combine them into a single vector on rank 0.
 
 #FINAL: Running the Complete Final Project
 #For this last part of the assignment we have to write a code that will run the final project entirely 
-
-
 
 def main():
 
@@ -158,3 +156,6 @@ def main():
 # this file, but not when we import its functions for the tests
 if __name__ == "__main__":
     main()
+
+
+#It has all been uploaded to GITHUB in our repository: https://github.com/francescoxhafa03/mini_linalg/pull/6
