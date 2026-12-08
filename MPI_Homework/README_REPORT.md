@@ -71,7 +71,7 @@ To run the tests:
 
 ## Test results
 
-The previous version of the tests was validated using GitHub Actions with 1, 3 and 5 processes.
+The program was tested using GitHub Actions with 1, 3 and 5 processes.
 
 | Number of processes | Local sizes | Normalization | Orthogonality |
 |---|---|---|---|
