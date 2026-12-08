@@ -30,7 +30,7 @@ def serial_gram_schmidt(v1,v2,v3):
     q3 = v3 / np.linalg.norm(v3)
     
     return q1, q2, q3
-#After doing this, we have orthogonalized vectors v1, v2, and v3.
+#After doing this, we have orthogonalized vectors q1, q2, and q3.
 
 
 # The goal of the task is to compute three new distributed vectors 
@@ -116,7 +116,7 @@ def gram_schmidt(comm, v1, v2, v3):
 
 #STEP 4. Verifying that our basis is orthonormal 
 #here we have to prove if our distributed vectors (the q ones) are really orthonormal?
-#we do the check by verifying that every lenght is 1 and that every cross product is 0.0
+#we do the check by verifying that every lenght is 1 and that every dot product is 0.0
 
 #first of all we define a function called check_basis (like the one in the slides)
 def check(comm, q1, q2, q3):
